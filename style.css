@@ -52,3 +52,10 @@ p{line-height:1.5;margin:15px 0;color:#535353}
 .item .photo{width:24%}
 .item button{width:36px;height:36px;border:1px solid #aaa}
 .link{text-decoration:underline;text-underline-offset:4px}
+/* Anchor the editorial frame to the eyes across different aspect ratios. */
+.campaign{position:relative;overflow:hidden;background:none}
+.campaign:before{content:"";position:absolute;inset:0 0 auto;aspect-ratio:418/677;background:url(looks.png) left bottom/301% auto;transition:transform .7s}
+.campaign:hover:before{transform:scale(1.025)}
+h2{letter-spacing:-.083em;margin-left:0;word-spacing:.04em}
+@media(max-width:720px){nav{gap:15px}.base{bottom:5%}.title{text-shadow:0 1px 9px #10151c}}
+@media(max-width:460px){label{font-size:10px;line-height:1.35;min-height:85px;align-content:space-between}.card{align-self:start}}
