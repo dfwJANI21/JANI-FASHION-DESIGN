@@ -22,3 +22,16 @@ svg{display:block}
 @media(max-width:720px){header{height:88svh}.base,nav{left:5%;right:5%}nav button{font-size:10px;letter-spacing:.06em}i{margin-right:4px}.base{flex-direction:column;align-items:start;gap:16px}h1{top:59%;filter:drop-shadow(0 2px 6px #111)}.title{font-size:42px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+main{display:grid;grid-template-columns:58% 42%}
+section{padding:2vw}
+h2{font:normal 17vw/.95 'Times New Roman',serif;letter-spacing:-.1em;margin:-.6vw 0 2vw -1vw}
+#grid,aside{display:grid;grid-template-columns:repeat(3,1fr);gap:1vw}
+.photo{background:url(looks.png) var(--x,0%) top/301% auto;aspect-ratio:418/568}
+.campaign,.model,.card:hover .photo{background-position-y:bottom;aspect-ratio:418/678}
+.campaign{width:100%;aspect-ratio:auto;background-position:0 98%;background-size:301% auto}
+.card:hover .photo{aspect-ratio:418/568}
+label,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+label{font:clamp(10px,.88vw,16px) monospace;text-transform:uppercase;text-align:left;padding:12px 0;cursor:pointer}
+footer{background:#101318;color:white;padding:5vw 3vw}
+footer button{text-transform:inherit;letter-spacing:inherit}
+@media(max-width:850px){main{display:block}section{padding:5vw}h2{font-size:29vw}.campaign{aspect-ratio:1;background-position-y:85%}label{display:grid}footer{font-size:9px;padding:32px 4vw}}
