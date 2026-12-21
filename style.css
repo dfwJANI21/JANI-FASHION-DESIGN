@@ -35,3 +35,20 @@ label{font:clamp(10px,.88vw,16px) monospace;text-transform:uppercase;text-align:
 footer{background:#101318;color:white;padding:5vw 3vw}
 footer button{text-transform:inherit;letter-spacing:inherit}
 @media(max-width:850px){main{display:block}section{padding:5vw}h2{font-size:29vw}.campaign{aspect-ratio:1;background-position-y:85%}label{display:grid}footer{font-size:9px;padding:32px 4vw}}
+@font-face{font-family:Syne;src:url(syne.woff2)}
+body:has(dialog[open]){overflow:hidden}
+dialog{margin:0 0 0 auto;background:#eeeae4;border:none;width:min(480px,100%);max-width:none;height:100dvh;max-height:none;padding:28px}
+dialog[open]{animation:enter .35s}
+dialog::backdrop{background:#090e1666;backdrop-filter:blur(7px)}
+.close{position:absolute;right:22px;top:20px;font-size:32px}
+h3{font:42px/1 Syne,Arial;letter-spacing:-.05em;margin:18px 22px 28px 0}
+.action,input,select{display:block;width:100%;padding:16px;margin:14px 0;border:1px solid #aaa;background:transparent;font:16px Arial}
+.action{text-align:center;color:white;background:#111;border:0}
+.preview{position:relative;display:block;width:62%;margin:0 auto 20px}
+.preview b{position:absolute;top:38%;left:60%;font:12px monospace;color:white;mix-blend-mode:difference}
+.preview .model+b{display:none}
+p{line-height:1.5;margin:15px 0;color:#535353}
+.item{border-top:1px solid #bbb;padding:20px 0}
+.item .photo{width:24%}
+.item button{width:36px;height:36px;border:1px solid #aaa}
+.link{text-decoration:underline;text-underline-offset:4px}
