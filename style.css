@@ -61,3 +61,8 @@ h1{top:53%}
  .base{flex-direction:row;align-items:end}
  .title{font-size:30px}
 }
+@media(max-width:760px) and (orientation:portrait){
+ header{--portrait:min(118vw,78%)}
+ h1{top:calc(13% + var(--portrait)*.485)}
+ .figure{mask-image:linear-gradient(black 79%,transparent 100%)}
+}
