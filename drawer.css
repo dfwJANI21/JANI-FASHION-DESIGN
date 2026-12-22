@@ -1,0 +1,40 @@
+body:has(dialog[open]){overflow:hidden}
+dialog{margin:0 0 0 auto;background:var(--paper);border:0;width:min(515px,100%);max-width:none;height:100dvh;max-height:none;padding:clamp(20px,4vw,34px);color:var(--ink);overscroll-behavior:contain}
+dialog[open]{animation:slide .35s ease-out}
+dialog::backdrop{background:#060b1490;backdrop-filter:blur(9px)}
+@keyframes slide{from{transform:translateX(100%)}}
+.close{position:absolute;right:14px;top:14px;width:44px;height:44px;font-size:32px}
+h3{font-size:clamp(30px,4vw,42px);letter-spacing:-.055em;line-height:1.05;margin:18px 20px 22px 0}
+.links{display:grid;justify-items:start;gap:19px;font:30px Syne}
+aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 10px}
+aside .info{font-size:11px;display:grid}
+aside .save{width:30px;height:30px}
+.action,dialog input,dialog select{width:100%;display:block;border:1px solid #aaa;padding:13px;margin:14px 0;font-size:16px}
+.action{font-size:13px;background:#121212;color:white;border:0;text-align:center;padding:18px}
+.action:hover{background:#2b3541}
+.preview{position:relative;margin:auto;width:min(100%,37vh);display:block;overflow:hidden}
+.preview img{object-fit:cover;aspect-ratio:1;object-position:center 18%;transition:transform .4s}
+.preview.zoom img{transform:scale(1.65)}
+.preview b{position:absolute;translate:-50% -50%;font:600 14px Syne;pointer-events:none;letter-spacing:.04em}
+.preview em{position:absolute;right:9px;bottom:7px;font:22px Arial}
+.choices{display:flex;gap:10px}
+.choices>*{flex:1;min-width:0}
+.sideLinks{display:flex;justify-content:space-between;align-items:center;margin:14px 0}
+.sideLinks .save{position:static}
+.sizes{display:flex;gap:4px}
+.sizes label{flex:1;position:relative}
+.sizes input{position:absolute;opacity:0;inset:0;cursor:pointer;height:100%;margin:0}
+.sizes span{display:block;padding:12px 3px;border:1px solid #b7b7b7;text-align:center}
+.sizes input:checked+span{background:#141414;color:white}
+.sizes input:focus-visible+span{outline:2px solid #426aa0}
+.item{border-top:1px solid #ccc;padding:18px 0;gap:12px}
+.item img{width:24%}
+.item div{flex:1}
+.item p{margin:5px 0;font-size:13px}
+.item button{border:1px solid #aaa;width:35px;height:35px}
+dialog p{font-size:14px}
+dialog small{font-size:11px}
+details{margin:12px 0}
+summary{cursor:pointer}
+dialog h4{font:23px Syne;margin-bottom:15px}
+@media(max-width:760px){.preview{width:min(90%,32vh)}.sizes span{padding:14px 2px}}
