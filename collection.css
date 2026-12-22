@@ -77,7 +77,7 @@ p{line-height:1.55;margin:18px 0}
 
 
 /* The ripped edge overlaps the studio, leaving the footer links on solid paper. */
-footer{position:relative;background:radial-gradient(ellipse at 38% 55%,#f3f6f7,transparent 64%),linear-gradient(#c0cbd6,#a3b3c6);color:#122942;padding:3vw var(--pad) 2vw}
+footer{position:relative;background:radial-gradient(ellipse 72% 55% at 38% 55%,#f3f6f7,transparent 100%),linear-gradient(#c0cbd6,#a3b3c6);color:#122942;padding:3vw var(--pad) 2vw}
 footer:before{content:"";position:absolute;inset:auto 0 calc(100% - 1px);height:clamp(34px,5vw,100px);background:url(assets/tear.svg) center/100% 100%;pointer-events:none}
 footer:after{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/160px 160px;opacity:.2;mix-blend-mode:multiply}
 .directory,.directory>div,.offer,.credits{display:flex;align-items:center;justify-content:space-between}

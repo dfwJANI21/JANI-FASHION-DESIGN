@@ -63,6 +63,7 @@ function catalog(category=$('#categories [aria-pressed=true]')?.textContent||'Al
  $('#categories').innerHTML=['All','Tops','Bottoms','Outerwear','Accessories'].map(c=>`<button aria-pressed="${category===c}" onclick="catalog(this.textContent)">${c}</button>`).join('')
  $('#total').textContent=list.length+' pieces'
  $('#grid').innerHTML=cards(list.map(p=>p.id))
+ if(category==='All') $('#grid').insertAdjacentHTML('beforeend','<button class="editorial" onclick="product(2)"><img src="assets/model2.webp" alt="Drape jersey on model"><small>Shop the look ↗</small></button>')
 }
 function show(title,content){
  $('article').innerHTML='<h3>'+title+'</h3>'+content
