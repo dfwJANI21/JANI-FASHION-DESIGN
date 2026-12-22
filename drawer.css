@@ -38,3 +38,9 @@ details{margin:12px 0}
 summary{cursor:pointer}
 dialog h4{font:23px Syne;margin-bottom:15px}
 @media(max-width:760px){.preview{width:min(90%,32vh)}.sizes span{padding:14px 2px}}
+.item>.pricing{flex-flow:column;align-items:end;gap:2px;margin:0}
+.item>div{min-width:0}
+.savings{margin:12px 0;font-size:14px}
+.sideLinks{gap:8px}
+.sideLinks .save{flex-shrink:0}
+@media(max-width:400px){.item{gap:7px;font-size:13px}.item button{width:30px}.sideLinks .pricing{font-size:13px}}

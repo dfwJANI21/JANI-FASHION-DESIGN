@@ -9,7 +9,7 @@ function product(id,custom=false){
  ${custom?'<select aria-label="Garment" onchange="product(+this.value,true)">'+customizable.map(n=>'<option value="'+n+'" '+(id===n?'selected':'')+'>'+products[n].name+'</option>').join('')+'</select>':''}
  <button class="preview" aria-label="Zoom garment" onclick="this.classList.toggle('zoom')">${image(id)}<em>+</em>
  ${custom?'<b style="left:'+position[0]+'%;top:'+position[1]+'%"></b>':''}</button>
- <div class="sideLinks"><span>${color} &nbsp; / &nbsp; ${money(price)}</span>
+ <div class="sideLinks"><div>${pricing(id)}<span class="shade">${color}</span></div>
  ${model&&!custom?'<button class="under" onclick="modelView(this,'+id+')">On model</button>':''}${heart(id)}</div>
  ${custom?'':'<p>'+description+'</p>'}
  <form>
@@ -57,9 +57,10 @@ function change(i,d){
 }
 function bag(){
  const total=cart.reduce((sum,x)=>sum+x.qty*products[x.id].price,0)
+ const original=cart.reduce((sum,x)=>sum+x.qty*products[x.id].original,0)
  show('Shopping bag',cart.length?cart.map(({id,qty,size,initials,thread,font},i)=>`
  <div class="row item">${image(id)}<div>${products[id].name}<p>${size} ${initials?' · '+initials+' / '+thread+' / '+font:''}</p>
  <button aria-label="Decrease" onclick="change(${i},-1)">−</button> &nbsp; ${qty} &nbsp; <button aria-label="Increase" onclick="change(${i},1)">+</button></div>
- <span>${money(products[id].price*qty)}</span></div>`).join('')+
- '<div class="row">Subtotal <span>'+money(total)+'</span></div><p>Preview collection · Checkout is not live yet.</p>'+shopLink:'<p>Your bag is empty.</p>'+shopLink)
+ ${pricing(id,qty)}</div>`).join('')+
+ '<div class="row savings">You save <span>'+money(original-total)+'</span></div><div class="row">Subtotal <span>'+money(total)+'</span></div><p>Preview collection · Checkout is not live yet.</p>'+shopLink:'<p>Your bag is empty.</p>'+shopLink)
 }

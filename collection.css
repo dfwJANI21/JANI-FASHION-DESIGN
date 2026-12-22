@@ -68,3 +68,11 @@ footer>div{display:grid;gap:14px;justify-items:start}
 .editorial img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center 18%;transition:transform .6s}
 .editorial:hover img{transform:scale(1.04)}
 .editorial small{position:absolute;inset:auto 0 0;padding:20% 4% 7%;background:linear-gradient(transparent,#000a);font-size:11px}
+.pricing{display:flex;gap:.55em;flex-wrap:wrap;align-items:baseline;font-size:14px;letter-spacing:0;font-variant-numeric:tabular-nums;margin:5px 0 1px}
+.pricing s{color:#706e6b;font-size:.9em}
+.pricing>span,.savings{color:#234f78}
+.pricing>span{font-size:.8em;text-transform:uppercase;letter-spacing:.045em;font-weight:600;white-space:nowrap}
+.card{container-type:inline-size}
+@container(max-width:185px){.pricing{font-size:12px;gap:.4em}}
+@container(max-width:130px){.pricing>span{width:100%}.info{min-height:2.8em;align-content:start}}
+@media(max-width:760px){.new .info{min-height:2.8em;align-content:start}}
