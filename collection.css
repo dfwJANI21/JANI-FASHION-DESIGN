@@ -38,9 +38,7 @@ h2{font:normal 11vw/.96 Bodoni,serif;letter-spacing:-.085em}
 #studio h2{font-size:9vw;margin:2vw 0}
 p{line-height:1.55;margin:18px 0}
 #studio p{max-width:330px;margin-bottom:2em;color:#d7dae0}
-footer{display:grid;grid-template-columns:1fr 1fr;padding:5vw var(--pad) 3vw;gap:4vw}
-footer>div{display:grid;gap:14px;justify-items:start}
-#signature{grid-column:1/-1}
+
 @media(max-width:950px){.story .row{flex-direction:column;align-items:start;gap:15px}.info{display:grid}.under{font-size:10px}}
 @media(max-width:760px){
  .new,#studio{display:block}
@@ -61,7 +59,7 @@ footer>div{display:grid;gap:14px;justify-items:start}
  .save svg{width:16px}
  #studio>div{padding:10vw var(--pad)}
  #studio h2{font-size:19vw;margin:5vw 0}
- footer{font-size:10px;gap:9vw 2vw;padding-block:10vw}
+
  .shade{font-size:11px}
 }
 .editorial{display:block;align-self:start;position:relative;aspect-ratio:1;color:white;overflow:hidden}
@@ -77,3 +75,32 @@ footer>div{display:grid;gap:14px;justify-items:start}
 @container(max-width:130px){.pricing>span{width:100%}.info{min-height:2.8em;align-content:start}}
 @media(max-width:760px){.new .info{min-height:2.8em;align-content:start}}
 
+
+/* The ripped edge overlaps the studio, leaving the footer links on solid paper. */
+footer{position:relative;background:radial-gradient(ellipse at 38% 55%,#f3f6f7,transparent 64%),linear-gradient(#c0cbd6,#a3b3c6);color:#122942;padding:3vw var(--pad) 2vw}
+footer:before{content:"";position:absolute;inset:auto 0 calc(100% - 1px);height:clamp(34px,5vw,100px);background:url(assets/tear.svg) center/100% 100%;pointer-events:none}
+footer:after{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/160px 160px;opacity:.2;mix-blend-mode:multiply}
+.directory,.directory>div,.offer,.credits{display:flex;align-items:center;justify-content:space-between}
+.directory>div{gap:2.3vw}
+footer button,footer a{padding:8px 0;transition:color .2s}
+footer a:hover,footer button:hover{color:#355d8b;text-decoration:underline;text-underline-offset:4px}
+.imprint{position:relative;margin:6vw 0 5vw}
+.imprint img{position:absolute;left:50.6%;top:52%;width:25%;transform:translate(-50%,-50%);filter:drop-shadow(0 1.3vw 1vw #1e467745);transition:transform .8s}
+.imprint:hover img{transform:translate(-50%,-53%) rotate(6deg)}
+.offer{border-bottom:1px solid #12294266;padding-bottom:2vw;align-items:baseline}
+.offer div{font:5.4vw/1.1 Syne,Arial,sans-serif;letter-spacing:-.06em;text-transform:none}
+.credits{padding-top:1.5vw;font-size:11px}
+#studio>div{padding-bottom:8vw}
+@media(max-width:840px){
+ footer{font-size:11px;padding-block:5vw}
+ .directory{align-items:start}
+ .directory>div{display:grid;gap:3px;justify-items:start}
+ .directory>div+div{justify-items:end}
+ .imprint{margin:12vw 0}
+ .imprint img{width:30%}
+ .offer{flex-direction:column;gap:2vw;padding-bottom:6vw}
+ .offer div{font-size:10vw}
+ .credits{font-size:10px;padding-top:4vw}
+ .credits span:nth-child(2){display:none}
+ #studio>div{padding-bottom:18vw}
+}

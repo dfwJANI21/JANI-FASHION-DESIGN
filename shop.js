@@ -92,10 +92,14 @@ function searchShop(){
  }
  $('input').focus()
 }
-document.querySelectorAll('a[href="#shop"]').forEach(link=>link.addEventListener('click',()=>catalog('All')))
+document.querySelectorAll('a[href="#shop"]').forEach(link=>link.addEventListener('click',()=>{
+ if(link.id==='shopSale')$('#sort').selectedIndex=4
+ catalog('All')
+}))
 function updateNav(){$('nav').classList.toggle('solid',scrollY>60)}
 window.addEventListener('scroll',updateNav,{passive:true})
 updateNav()
+$('#maximum').textContent=Math.max(...products.map(p=>p.discount))
 $('#signature').innerHTML=$('h1').innerHTML
 $('#featured').innerHTML=cards([0,1,2])
 catalog()
