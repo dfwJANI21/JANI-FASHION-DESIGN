@@ -48,3 +48,16 @@ header:after{content:"";position:absolute;inset:0;z-index:2;background:linear-gr
 @media(max-aspect-ratio:1/2){.figure{max-height:none}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+h1{top:53%}
+@media(max-width:760px){
+ header{height:min(93svh,188vw);min-height:min(570px,160vw);--portrait:min(128vw,80%)}
+ .figure{top:13%;height:var(--portrait);mask-image:linear-gradient(black 74%,transparent 100%)}
+ h1{top:calc(13% + var(--portrait)*.454)}
+ .base{gap:15px;bottom:5%}
+}
+@media(max-width:760px) and (orientation:landscape){
+ header{height:100svh;min-height:370px;--portrait:110%}
+ .figure{mask-image:none}
+ .base{flex-direction:row;align-items:end}
+ .title{font-size:30px}
+}
