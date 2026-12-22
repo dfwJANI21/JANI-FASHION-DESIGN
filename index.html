@@ -1,21 +1,59 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JANI — Afterimage</title><link rel="stylesheet" href="style.css"></head>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c1119"><title>JANI — Afterimage / Collection 01</title>
+<link rel="preload" as="image" href="assets/figure.png">
+<link rel="stylesheet" href="style.css">
+</head>
 <body>
+<nav>
+ <button onclick="openMenu()" class="menu"><i></i>Menu</button>
+ <a class="wide" href="#shop">Shop</a><a class="wide" href="#studio">Custom studio</a>
+ <a class="mono" href="#top" aria-label="JANI home"><svg width="38" height="34" viewBox="0 0 38 34"><path d="M19 3H33V17Q33 20 30 23L24 29Q22 31 19 31H11L4 24" fill="none" stroke="currentColor" stroke-width="4"/></svg></a>
+ <button onclick="searchShop()" aria-label="Search"><span class="wide">Search</span><svg class="mobile" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg></button>
+ <button onclick="saved()" class="wide" id="savedCount">Saved</button>
+ <button onclick="bag()">Bag (<span id="count">0</span>)</button>
+</nav>
 <header id="top">
-<img src="halo.jpg" alt="Silver-haired figure beneath a crystalline halo">
-<nav><button onclick="openMenu()"><i></i> Menu</button>
-<a href="#top" aria-label="JANI home"><svg width="38" height="34" viewBox="0 0 38 34"><path d="M19 3H33V17Q33 20 30 23L24 29Q22 31 19 31H11L4 24" fill="none" stroke="white" stroke-width="4"/></svg></a>
-<button onclick="searchShop()">Search</button><button onclick="bag()">Bag (<span id="count">0</span>)</button></nav>
-<h1 aria-label="JANI"><svg viewBox="0 0 1200 175" fill="none" stroke="currentColor" stroke-width="11">
-<path d="M4 169H123Q145 169 159 154L218 94Q230 82 230 64V6M212 171L360 9Q365 4 370 9L513 171M690 170V12Q690 5 698 9L1064 166Q1072 170 1072 161V5M1192 5V170"/></svg></h1>
-<div class="base"><div><small>Drop 01</small><div class="title">Afterimage</div></div><a class="glass" href="#shop">Shop collection ↗</a></div>
+ <h1 aria-label="JANI"><svg viewBox="0 0 1200 208" fill="none" stroke="currentColor" stroke-width="12" aria-hidden="true">
+ <path d="M3 200H130Q151 200 166 184L232 115Q245 102 245 85V7 M215 203L390 11Q395 5 401 11L579 203 M673 201V14Q673 5 681 9L1082 198Q1090 202 1090 194V6 M1192 6V202"/>
+ </svg></h1>
+ <img class="figure" fetchpriority="high" src="assets/figure.png" alt="Silver-haired figure in a crystalline veil and halo">
+ <div class="base"><div><small>Drop 01 &nbsp; / &nbsp; Collection</small><div class="title">Afterimage</div></div>
+ <a class="glass" href="#shop">Shop collection <span>↗</span></a></div>
 </header>
-<main id="shop">
-<section><h2>New In</h2><div id="grid"></div></section>
-<button class="campaign photo" onclick="product(0)" aria-label="Shop the sculpted jacket"></button>
+<main>
+ <section class="new" id="new">
+  <div><h2>New In</h2><div id="featured" class="grid"></div><a href="#shop" class="under">View all pieces ↗</a></div>
+  <button class="cover" onclick="product(0)" aria-label="Shop the sculpted zip jacket"><img src="assets/model0.webp" alt="Sculpted jacket on model"><small>Look 01 &nbsp; ↗</small></button>
+ </section>
+ <section class="campaign" id="campaign">
+  <div class="story"><small>Afterimage &nbsp; / &nbsp; 01</small><h2>After<br>Hours</h2><div class="row"><button onclick="look(0)" class="under">Shop look 01 ↗</button><button onclick="look(1)" class="under">Shop look 02 ↗</button></div></div>
+  <button class="cover" onclick="look(0)"><img loading="lazy" src="assets/look0.webp" alt="Oxblood jacket and silver bag"><small>01 &nbsp; +</small></button>
+  <button class="cover" onclick="look(1)"><img loading="lazy" src="assets/look1.webp" alt="Thorn zip hoodie and cargo trousers"><small>02 &nbsp; +</small></button>
+ </section>
+ <section id="shop">
+  <div class="row"><h2>Collection</h2><small id="total"></small></div>
+  <div class="filters"><div id="categories"></div>
+   <select onchange="catalog()" id="sort" aria-label="Sort collection"><option>Featured</option><option>Price low to high</option><option>Price high to low</option><option>Name A–Z</option></select>
+  </div>
+  <div class="grid" id="grid"></div>
+ </section>
+ <section id="studio">
+  <img loading="lazy" src="assets/label.jpg" alt="JANI woven neck label">
+  <div><small>Custom studio</small><h2>Signed<br>by you.</h2>
+   <p>Choose your piece, lettering and thread colour. Preview your initials on the garment.</p>
+   <button class="glass" onclick="studio()">Personalise a piece &nbsp; ↗</button>
+  </div>
+ </section>
 </main>
-<footer><a href="#top">Jani ↑</a><button onclick="studio()">Custom Studio ↗</button><button onclick="bag()">Shopping bag</button></footer>
+<footer>
+ <div><a href="#shop">All pieces</a><a href="#campaign">Lookbook</a><a href="#studio">Custom studio</a></div>
+ <div><button onclick="saved()">Saved</button><button onclick="bag()">Shopping bag</button><a href="#top">Back to top ↑</a></div>
+ <div id="signature" aria-hidden="true"></div>
+ <small>© Jani &nbsp; / &nbsp; Collection 01</small>
+</footer>
 <dialog><button class="close" aria-label="Close" onclick="panel.close()">×</button><article></article></dialog>
 <script src="shop.js"></script>
 </body></html>
