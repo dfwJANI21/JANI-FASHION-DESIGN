@@ -36,7 +36,7 @@
  <section id="shop">
   <div class="row"><h2>Collection</h2><small id="total"></small></div>
   <div class="filters"><div id="categories"></div>
-   <select onchange="catalog()" id="sort" aria-label="Sort collection"><option>Featured</option><option>Price low to high</option><option>Price high to low</option><option>Name A–Z</option><option>Biggest discount</option></select>
+   <select onchange="catalog()" id="sort" aria-label="Sort collection"><option>Featured</option><option>Price low to high</option><option>Price high to low</option><option>Name A–Z</option></select>
   </div>
   <div class="grid" id="grid"></div>
  </section>
@@ -54,10 +54,6 @@
   <div><button onclick="searchShop()">Search</button><button onclick="saved()">Saved</button><button onclick="bag()">Shopping bag</button></div>
  </div>
  <div class="imprint" aria-hidden="true"><div id="signature"></div><img loading="lazy" src="assets/orbit.webp" alt=""></div>
- <div class="offer">
-  <div>Up to <span id="maximum"></span>% off</div>
-  <a class="under" href="#shop" id="shopSale">Shop biggest discounts ↗</a>
- </div>
  <div class="credits"><span>© JANI 2026</span><span>Afterimage &nbsp; / &nbsp; Drop 01</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <dialog><button class="close" aria-label="Close" onclick="panel.close()">×</button><article></article></dialog>
