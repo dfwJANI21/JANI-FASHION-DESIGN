@@ -1,6 +1,9 @@
 h2{font:normal 11vw/.96 Bodoni,serif;letter-spacing:-.085em}
 .new,.campaign,#studio{display:grid}
-.new{grid-template-columns:58% 42%}
+.new{grid-template-columns:58% 42%;background:#172638;color:#e5eff8}
+.new .shade{color:#b4c8dd}
+.new .cover{background:#244263}
+.new .cover img{opacity:.87}
 .new>div{padding:var(--pad);align-self:center}
 .new h2{font-size:14.8vw;margin:0 0 3vw -.7vw}
 .grid{display:grid;gap:2.4vw 1vw;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -11,7 +14,7 @@ h2{font:normal 11vw/.96 Bodoni,serif;letter-spacing:-.085em}
 .pack .alt{position:absolute;inset:0;opacity:0;object-position:50% 15%}
 @media(hover:hover){.piece:hover img,.cover:hover img{transform:scale(1.045)}.piece:hover .alt{opacity:1}}
 .info{display:flex;justify-content:space-between;gap:6px;margin-top:12px;letter-spacing:.06em;font-size:clamp(10px,.85vw,15px)}
-.shade{color:#666;font-size:12px}
+.shade{color:#475a6c;font-size:12px}
 .save{position:absolute;right:4px;top:4px;width:39px;height:39px;display:grid;place-items:center;color:#101010}
 .save svg{width:19px;stroke:currentColor;stroke-width:1.6;fill:#fff4}
 .save[aria-pressed=true] svg{fill:currentColor}
@@ -29,8 +32,8 @@ h2{font:normal 11vw/.96 Bodoni,serif;letter-spacing:-.085em}
 .filters{border-block:1px solid #999;padding:18px 0;gap:16px;margin-bottom:2vw;flex-wrap:wrap}
 #categories{display:flex;gap:2vw;flex-wrap:wrap}
 .filters button,.filters select,footer button{letter-spacing:inherit;text-transform:inherit}
-.filters button{color:#626262}
-.filters [aria-pressed=true]{text-decoration:underline;text-underline-offset:6px;color:black}
+.filters button{color:#46576a}
+.filters [aria-pressed=true]{text-decoration:underline;text-underline-offset:6px;color:var(--ink)}
 #grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 #studio{background:#11151b;color:white;grid-template-columns:52% 48%}
 #studio img{height:100%;object-fit:cover}

@@ -1,7 +1,7 @@
 @font-face{font-family:Syne;src:url(syne.woff2);font-display:swap}
 @font-face{font-family:Bodoni;src:url(assets/bodoni.woff2);font-display:swap}
 *{box-sizing:border-box}
-:root{--paper:#f1eee8;--pad:3vw;--ink:#121212}
+:root{--paper:#e1e8ef;--pad:3vw;--ink:#14263a}
 html{scroll-padding-top:64px}
 body,h1,h2,h3,p{margin:0}
 body{font:15px/1.45 Arial,sans-serif;background:var(--paper);color:var(--ink)}
