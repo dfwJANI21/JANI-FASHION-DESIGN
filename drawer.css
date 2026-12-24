@@ -15,9 +15,12 @@ aside .save{width:30px;height:30px}
 .preview{position:relative;margin:auto;width:min(100%,37vh);display:block;overflow:hidden}
 .preview img{object-fit:cover;aspect-ratio:1;object-position:center 18%;transition:transform .4s}
 .preview.zoom img{transform:scale(1.65)}
-.preview b{position:absolute;translate:-50% -50%;font:600 14px Syne;pointer-events:none;letter-spacing:.04em}
+.preview b{position:absolute;translate:-50% -50%;font:400 14px Syne;pointer-events:none;letter-spacing:.04em}
 .preview em{position:absolute;right:9px;bottom:7px;font:22px Arial}
 .choices{display:flex;gap:10px}
+.choices>*{margin-top:0}
+.choices input{text-transform:uppercase}
+.choices input::placeholder{text-transform:none}
 .choices>*{flex:1;min-width:0}
 .sideLinks{display:flex;justify-content:space-between;align-items:center;margin:14px 0}
 .sideLinks .save{position:static}
@@ -42,3 +45,20 @@ dialog h4{font:23px Syne;margin-bottom:15px}
 .sideLinks{gap:8px}
 .sideLinks .save{flex-shrink:0}
 @media(max-width:400px){.item{gap:7px;font-size:13px}.item button{width:30px}}
+@font-face{font-family:Grenze;src:url(assets/grenze-gotisch.woff2);font-display:swap}
+@font-face{font-family:Kaushan;src:url(assets/kaushan-script.woff2);font-display:swap}
+@font-face{font-family:Orbitron;src:url(assets/orbitron.woff2);font-display:swap}
+@font-face{font-family:SpaceMono;src:url(assets/space-mono.woff2);font-display:swap}
+.lettering{border:0;padding:0;margin:0 0 18px;min-width:0}
+.lettering legend{padding:0;margin-bottom:9px;font-size:11px;text-transform:uppercase;letter-spacing:.16em}
+.lettering>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.lettering label{position:relative;cursor:pointer}
+.lettering input{position:absolute;opacity:0;inset:0;margin:0;height:100%;cursor:pointer}
+.lettering span{display:grid;text-align:center;align-items:center;border:1px solid #a1afbd;font-size:10px;text-transform:uppercase;letter-spacing:.1em;padding:6px 0 8px}
+.lettering b{font-size:clamp(15px,4.3vw,19px);line-height:1.7;font-weight:400;letter-spacing:0}
+.lettering input:checked+span{background:#14263a;border-color:#14263a;color:white}
+.lettering input:focus-visible+span{outline:2px solid #4376a9;outline-offset:2px}
+.lettering label:hover span{border-color:#14263a}
+dialog:has(.lettering) .preview{width:min(100%,27vh);opacity:1;cursor:default;container-type:inline-size}
+dialog:has(.lettering) .preview b{font-size:4.6cqw}
+dialog:has(.lettering) h3{margin-block:4px 16px}

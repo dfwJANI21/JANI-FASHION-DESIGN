@@ -20,13 +20,14 @@ const panel=$('dialog')
 const ids=products.map(p=>p.id)
 const customizable=[12,0,2,3,14,7]
 const sizes=['XS','S','M','L','XL','XXL']
+const lettering={Sans:'Syne',Serif:'Bodoni',Gothic:'Grenze',Script:'Kaushan',Tech:'Orbitron',Mono:'SpaceMono'}
 const threads={Silver:'#dadde4',Ink:'#101115',Wine:'#911d39',Blue:'#6395ef'}
 const money=n=>'$'+n.toLocaleString('en-US')
 function read(key){
  try{const result=JSON.parse(localStorage.getItem(key));return Array.isArray(result)?result:[]}catch{return []}
 }
 let favorites=read('jani-saved').filter(id=>ids.includes(id))
-let cart=read('jani-v1').filter(x=>x&&ids.includes(x.id)&&[...sizes,'One size'].includes(x.size)&&Number.isInteger(x.qty)&&x.qty>0&&/^[A-Z0-9]{0,4}$/.test(x.initials??'')).map(x=>({...x,thread:Object.keys(threads).includes(x.thread)?x.thread:'Silver',font:x.font==='Serif'?'Serif':'Sans'}))
+let cart=read('jani-v1').filter(x=>x&&ids.includes(x.id)&&[...sizes,'One size'].includes(x.size)&&Number.isInteger(x.qty)&&x.qty>0&&/^[A-Z0-9]{0,4}$/.test(x.initials??'')).map(x=>({...x,thread:Object.keys(threads).includes(x.thread)?x.thread:'Silver',font:Object.keys(lettering).includes(x.font)?x.font:'Sans'}))
 function save(){
  $('#count').textContent=cart.reduce((sum,item)=>sum+item.qty,0)
  $('#savedCount').textContent='Saved'+(favorites.length?' ('+favorites.length+')':'')

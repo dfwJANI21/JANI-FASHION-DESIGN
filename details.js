@@ -1,4 +1,13 @@
 function studio(){product(12,true)}
+function switchPiece(id){
+ const {initials,font,size}=Object.fromEntries(new FormData($('form')))
+ product(id,true)
+ const form=$('form')
+ form.elements.initials.value=initials
+ form.elements.font.value=font
+ if(size)form.elements.size.value=size
+ form.oninput()
+}
 function product(id,custom=false){
  const {name,price,color,category,description}=products[id]
  const accessory=category==='Accessories'
@@ -6,16 +15,19 @@ function product(id,custom=false){
  const position={12:[50,41],0:[63,30],2:[61,31],3:[51,60],14:[61,33],7:[62,62]}[id]
  const related=ids.filter(n=>n!==id&&products[n].category===category).slice(0,2)
  show(custom?'Custom studio':name,`
- ${custom?'<select aria-label="Garment" onchange="product(+this.value,true)">'+customizable.map(n=>'<option value="'+n+'" '+(id===n?'selected':'')+'>'+products[n].name+'</option>').join('')+'</select>':''}
+ ${custom?'<select aria-label="Garment" onchange="switchPiece(+this.value)">'+customizable.map(n=>'<option value="'+n+'" '+(id===n?'selected':'')+'>'+products[n].name+'</option>').join('')+'</select>':''}
  <button class="preview" aria-label="Zoom garment" onclick="this.classList.toggle('zoom')">${image(id)}<em>+</em>
  ${custom?'<b style="left:'+position[0]+'%;top:'+position[1]+'%"></b>':''}</button>
  <div class="sideLinks"><span>${color} &nbsp; / &nbsp; ${money(price)}</span>
  ${model&&!custom?'<button class="under" onclick="modelView(this,'+id+')">On model</button>':''}${heart(id)}</div>
  ${custom?'':'<p>'+description+'</p>'}
  <form>
- ${custom?`<input name="initials" required pattern="[A-Za-z0-9]{1,4}" maxlength="4" placeholder="Initials (1–4 letters or numbers)" aria-label="Initials" autocomplete="off">
- <div class="choices"><select aria-label="Thread colour" name="thread">${Object.keys(threads).map(t=>'<option '+(t===([12,3,2].includes(id)?'Ink':'Silver')?'selected':'')+'>'+t+'</option>').join('')}</select>
- <select name="font" aria-label="Lettering"><option>Sans</option><option>Serif</option></select></div>`:''}
+ ${custom?`<div class="choices"><input name="initials" required pattern="[A-Za-z0-9]{1,4}" maxlength="4" placeholder="Initials (1–4)" aria-label="Initials, 1 to 4 letters or numbers" autocomplete="off">
+ <select aria-label="Thread colour" name="thread">${Object.keys(threads).map(t=>'<option '+(t===([12,3,2].includes(id)?'Ink':'Silver')?'selected':'')+'>'+t+'</option>').join('')}</select>
+ </div>
+ <fieldset class="lettering"><legend>Lettering</legend>
+ <div>${Object.entries(lettering).map(([name,family])=>'<label><input type="radio" name="font" value="'+name+'" '+(name==='Sans'?'checked':'')+'><span><b aria-hidden="true" style="font-family:'+family+'">JANI</b>'+name+'</span></label>').join('')}</div>
+ </fieldset>`:''}
  <div class="sizes">${(accessory?['One size']:sizes).map(size=>`<label><input type="radio" name="size" value="${size}" required ${accessory?'checked':''}><span>${size}</span></label>`).join('')}</div>
  <button class="action">Add to bag &nbsp; — &nbsp; ${money(price)}</button>
  </form>
@@ -27,8 +39,10 @@ function product(id,custom=false){
  form.oninput=()=>{
  preview.textContent=form.elements.initials.value.toUpperCase()
  preview.style.color=threads[form.elements.thread.value]
- preview.style.fontFamily=form.elements.font.value==='Serif'?'Bodoni':'Syne'
+ preview.style.fontFamily=lettering[form.elements.font.value]
+ for(const sample of form.querySelectorAll('.lettering b'))sample.textContent=preview.textContent||'JANI'
  }
+ form.oninput()
  $('.preview').onclick=null
  $('.preview').disabled=true
  $('.preview em').remove()
