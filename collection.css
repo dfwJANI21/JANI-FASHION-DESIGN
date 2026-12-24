@@ -27,7 +27,8 @@ h2{font:normal 11vw/.96 Bodoni,serif;letter-spacing:-.085em}
 .cover{position:relative;overflow:hidden;color:white;min-height:46vw}
 .cover img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 10%;transition:transform 1s}
 .cover small{position:absolute;right:7%;bottom:6%;text-shadow:0 1px 6px black}
-.campaign{background:#fff;color:var(--ink);grid-template-columns:34fr 33fr 33fr;padding:5vw var(--pad);gap:2px}
+.campaign,#shop{background:var(--paper)}
+.campaign{color:var(--ink);grid-template-columns:34fr 33fr 33fr;padding:5vw var(--pad);gap:2px}
 .campaign .cover{min-height:42vw;background:#112f50}.campaign .cover img{opacity:.87}.campaign .cover small{text-shadow:0 1px 6px #0d2843}
 .story{display:flex;flex-direction:column;justify-content:space-between;padding-right:4vw}
 .story h2{font-size:10vw;line-height:.89}
