@@ -1,0 +1,14 @@
+{
+  "name": "jani-hero",
+  "private": true,
+  "scripts": {
+    "build": "esbuild hero/main.jsx --bundle --jsx=automatic --minify --legal-comments=inline --outfile=hero-rays.js"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
