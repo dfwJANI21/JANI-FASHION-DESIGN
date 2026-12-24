@@ -1,12 +1,12 @@
 h2{font:normal 11vw/.96 Bodoni,serif;letter-spacing:-.085em}
 .new,.campaign,#studio{display:grid}
 .new{grid-template-columns:58% 42%;background:#142941;color:#f2f8ff}
-.new .shade{color:#d6e5f4}
+.new .shade{color:white} .new :is(.info,.shade,.under){text-shadow:0 1px 3px #081827,0 0 5px #081827}
 .new .cover{background:#244263}
 .new .cover img{opacity:.87}
 .new>div{
  padding:var(--pad);display:grid;align-content:center;justify-items:start;
- background:linear-gradient(180deg,#0b203862,#0b20388c 42%,#0b2038ea 92%),url(assets/wing.webp) left center/cover;
+ background:url(assets/wing.png) left center/cover;
 }
 .new .grid{width:100%}
 .new h2{font-size:14.8vw;margin:0 0 3vw -.7vw}
