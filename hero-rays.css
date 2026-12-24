@@ -1,0 +1,1 @@
+.particle-rays{display:block;width:100%;height:100%;pointer-events:none}#halo-light{position:absolute;inset:0 0 21%;z-index:2;pointer-events:none;mix-blend-mode:screen;mask-image:linear-gradient(black 0%,#000e 14%,#0005 40%,transparent 94%)}@media(max-width:760px){#halo-light{bottom:26%}}nav:not(.solid) .mono{filter:drop-shadow(0 1px 3px #082345b0)}
