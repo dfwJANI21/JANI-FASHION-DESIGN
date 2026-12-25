@@ -1,1 +1,5 @@
 #drop{text-align:center;color:var(--ink);background:var(--paper)}
+#drop{position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;min-height:clamp(510px,52vw,1050px);background:radial-gradient(ellipse at 50% 42%,#f9fcff 0%,#dbe6f0 48%,#9fbbd3 100%)}
+.release{z-index:1}
+.release h2{font-size:7.1vw;margin:1.8vw 0 3vw;letter-spacing:-.075em}
+.release time{display:block;font:12px Syne,Arial;letter-spacing:.16em;text-transform:uppercase;margin-top:3vw}
