@@ -12,6 +12,13 @@
    const value=String(parts[i]).padStart(2,'0')
    if(cell.textContent!==value)cell.textContent=value
   })
+  if(!left){
+   timer.hidden=true
+   section.querySelector('#drop-title').textContent='Drop 02'
+   section.querySelector('time').hidden=true
+   section.querySelector('.under').hidden=false
+   return
+  }
   timer.hidden=false
   if(left)setTimeout(tick,1000)
  }
