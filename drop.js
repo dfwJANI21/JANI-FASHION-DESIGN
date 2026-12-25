@@ -5,7 +5,10 @@
  const cells=timer.querySelectorAll('strong')
  const launch=Date.parse(section.querySelector('time').dateTime)
  if(!Number.isFinite(launch))return
+ let pending
  function tick(){
+  clearTimeout(pending)
+  if(document.hidden)return
   const left=Math.max(0,Math.ceil((launch-Date.now())/1000))
   const parts=[Math.floor(left/86400),Math.floor(left/3600)%24,Math.floor(left/60)%60,left%60]
   cells.forEach((cell,i)=>{
@@ -20,7 +23,8 @@
    return
   }
   timer.hidden=false
-  if(left)setTimeout(tick,1000)
+  pending=setTimeout(tick,(launch-Date.now())%1000+10)
  }
+ document.addEventListener('visibilitychange',tick)
  tick()
 })()
