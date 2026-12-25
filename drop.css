@@ -8,3 +8,9 @@
 .countdown strong{display:block;font:normal 6.4vw/1 SpaceMono,monospace;letter-spacing:-.08em;padding-right:.08em}
 .countdown div+div:before{content:":";position:absolute;left:-1.35vw;transform:translateX(-50%);font:3vw/6vw Arial;color:#617993}
 .countdown span{display:block;font-size:clamp(9px,.85vw,17px);letter-spacing:.14em;text-transform:uppercase;margin-top:1.1vw}
+.orbit-pieces{position:absolute;inset:0;mix-blend-mode:multiply;pointer-events:none}
+.orbit-pieces img{position:absolute;width:24%;filter:brightness(1.32) contrast(1.12);rotate:var(--tilt)}
+.orbit-pieces img:nth-child(1){top:4%;left:3%;--tilt:-18deg}
+.orbit-pieces img:nth-child(2){bottom:2%;left:10%;width:20%;--tilt:22deg}
+.orbit-pieces img:nth-child(3){top:2%;right:6%;width:21%;--tilt:16deg}
+.orbit-pieces img:nth-child(4){bottom:3%;right:2%;width:25%;--tilt:-14deg}
