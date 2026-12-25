@@ -3,3 +3,8 @@
 .release{z-index:1}
 .release h2{font-size:7.1vw;margin:1.8vw 0 3vw;letter-spacing:-.075em}
 .release time{display:block;font:12px Syne,Arial;letter-spacing:.16em;text-transform:uppercase;margin-top:3vw}
+.countdown:not([hidden]){display:flex;justify-content:center;gap:2.7vw}
+.countdown div{position:relative}
+.countdown strong{display:block;font:normal 6.4vw/1 SpaceMono,monospace;letter-spacing:-.08em;padding-right:.08em}
+.countdown div+div:before{content:":";position:absolute;left:-1.35vw;transform:translateX(-50%);font:3vw/6vw Arial;color:#617993}
+.countdown span{display:block;font-size:clamp(9px,.85vw,17px);letter-spacing:.14em;text-transform:uppercase;margin-top:1.1vw}
