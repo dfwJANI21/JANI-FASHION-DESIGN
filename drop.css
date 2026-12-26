@@ -8,12 +8,12 @@
 .countdown strong{display:block;font:normal 6.4vw/1 SpaceMono,monospace;letter-spacing:-.08em;padding-right:.08em}
 .countdown div+div:before{content:":";position:absolute;left:-1.35vw;transform:translateX(-50%);font:3vw/6vw Arial;color:#617993}
 .countdown span{display:block;font-size:clamp(9px,.85vw,17px);letter-spacing:.14em;text-transform:uppercase;margin-top:1.1vw}
-.orbit-pieces{position:absolute;inset:0;mix-blend-mode:multiply;pointer-events:none}
-.orbit-pieces img{position:absolute;width:24%;filter:brightness(1.32) contrast(1.12);rotate:var(--tilt)}
+.orbit-pieces{position:absolute;inset:0;pointer-events:none}
+.orbit-pieces img{position:absolute;width:21%;filter:drop-shadow(0 1vw 1vw #1a35552b);rotate:var(--tilt)}
 .orbit-pieces img:nth-child(1){top:4%;left:3%;--tilt:-18deg}
-.orbit-pieces img:nth-child(2){bottom:2%;left:10%;width:20%;--tilt:22deg}
-.orbit-pieces img:nth-child(3){top:2%;right:6%;width:21%;--tilt:16deg}
-.orbit-pieces img:nth-child(4){bottom:3%;right:2%;width:25%;--tilt:-14deg}
+.orbit-pieces img:nth-child(2){bottom:2%;left:10%;width:17%;--tilt:22deg}
+.orbit-pieces img:nth-child(3){top:5%;right:6%;width:21%;--tilt:16deg}
+.orbit-pieces img:nth-child(4){bottom:6%;right:4%;width:21%;--tilt:-14deg}
 @media(prefers-reduced-motion:no-preference){
  .orbit-pieces img{animation:drift 6s ease-in-out infinite alternate}
  .orbit-pieces img:nth-child(2){animation-delay:-4s;animation-duration:5s}
@@ -29,9 +29,9 @@
  .countdown div+div:before{left:-2.5vw;font-size:6vw;line-height:11vw}
  .countdown span{letter-spacing:.07em;margin-top:3vw}
  .release time{font-size:10px;margin-top:7vw}
- .orbit-pieces img:nth-child(1){width:34%;left:9%;top:4%}
- .orbit-pieces img:nth-child(2){width:33%;bottom:4%;left:8%}
+ .orbit-pieces img:nth-child(1){width:30%;left:9%;top:4%}
+ .orbit-pieces img:nth-child(2){width:27%;bottom:4%;left:8%}
  .orbit-pieces img:nth-child(3){width:30%;top:3%;right:9%}
- .orbit-pieces img:nth-child(4){width:35%;bottom:3%;right:8%}
+ .orbit-pieces img:nth-child(4){width:30%;bottom:3%;right:8%}
 }
 .release [hidden]{display:none}
