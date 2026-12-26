@@ -1,6 +1,14 @@
 // Drop 02 · Launch time is configured on the time element in index.html.
 (()=>{
  const section=document.querySelector('#drop')
+ if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(([entry])=>{
+   for(const piece of section.querySelectorAll('.orbit-pieces img')){
+    piece.style.animationPlayState=entry.isIntersecting?'running':'paused'
+   }
+  })
+  observer.observe(section)
+ }
  const timer=section.querySelector('.countdown')
  const cells=timer.querySelectorAll('strong')
  const launch=Date.parse(section.querySelector('time').dateTime)
