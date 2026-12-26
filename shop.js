@@ -69,7 +69,7 @@ function show(title,content){
 panel.onclick=e=>{if(e.target===panel&&e.clientX<panel.getBoundingClientRect().left)panel.close()}
 const shopLink='<a class="action" onclick="catalog(\'All\');panel.close()" href="#shop">Shop collection ↗</a>'
 function openMenu(){
- show('JANI',`<div class="links"><a href="#new" onclick="panel.close()">New in</a><a href="#shop" onclick="catalog('All');panel.close()">Collection</a>
+ show('JANI',`<div class="links"><a href="#drop" onclick="panel.close()">Drop 02</a><a href="#new" onclick="panel.close()">New in</a><a href="#shop" onclick="catalog('All');panel.close()">Collection</a>
  <a href="#campaign" onclick="panel.close()">Lookbook</a><button onclick="studio()">Custom studio</button>
  <button onclick="saved()">Saved</button><button onclick="bag()">Shopping bag</button></div>`)
 }
