@@ -35,3 +35,5 @@
  .orbit-pieces img:nth-child(4){width:30%;bottom:3%;right:8%}
 }
 .release [hidden]{display:none}
+
+@media(min-width:2020px){#drop{min-height:52vw}}
