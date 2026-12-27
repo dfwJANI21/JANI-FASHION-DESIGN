@@ -9,10 +9,16 @@
  function reveal(){
   if(!page.classList.contains('opening')||page.classList.contains('revealing'))return
   page.classList.add('revealing')
-  setTimeout(()=>{
-   page.classList.remove('opening','revealing')
-   document.getElementById('intro')?.remove()
-  },550)
+  setTimeout(skip,550)
+ }
+ const events=new AbortController()
+ function skip(){
+  events.abort()
+  page.classList.remove('opening','revealing')
+  document.getElementById('intro')?.remove()
+ }
+ for(const event of ['pointerdown','keydown','wheel']){
+  window.addEventListener(event,skip,{signal:events.signal,passive:true})
  }
  const minimum=new Promise(resolve=>setTimeout(resolve,1450))
  document.addEventListener('DOMContentLoaded',()=>{

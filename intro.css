@@ -6,7 +6,7 @@
 @keyframes refract{from{opacity:0;transform:perspective(650px) rotateY(-74deg) rotate(-32deg) scale(.66)}65%{opacity:1}to{transform:perspective(650px) rotateY(0) rotate(5deg)}}
 .jewel:before,.jewel:after{content:"";position:absolute;inset:33% -37%;border:1px solid #afdfff55;border-radius:50%;transform:rotate(-18deg)}
 .jewel:after{inset:29% -24%;transform:rotate(24deg);border-color:#c3eaff30}
-.glint,.glint:before,.glint:after{position:absolute;background:white;clip-path:polygon(50% 0,54% 45%,100% 50%,54% 55%,50% 100%,46% 55%,0 50%,46% 45%);animation:shine 1.55s ease-in-out infinite}
+.glint{position:absolute;background:white;clip-path:polygon(50% 0,54% 45%,100% 50%,54% 55%,50% 100%,46% 55%,0 50%,46% 45%);animation:shine 1.55s ease-in-out infinite}
 .glint{z-index:2;left:29%;top:31%;width:42%;height:42%}
 @keyframes shine{0%,100%{opacity:0;transform:scale(.1) rotate(-18deg)}55%{opacity:1;transform:scale(1.2) rotate(9deg)}}
 .jewel{background:radial-gradient(closest-side,#caeeff50,transparent)}
