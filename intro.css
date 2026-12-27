@@ -10,3 +10,7 @@
 .glint{z-index:2;left:29%;top:31%;width:42%;height:42%}
 @keyframes shine{0%,100%{opacity:0;transform:scale(.1) rotate(-18deg)}55%{opacity:1;transform:scale(1.2) rotate(9deg)}}
 .jewel{background:radial-gradient(closest-side,#caeeff50,transparent)}
+.intro-name{width:clamp(130px,14vw,220px);text-align:center}
+.intro-track{height:1px;width:clamp(130px,14vw,220px);background:#aec6db38;transform:translateY(-10px)}
+.intro-track:before{content:"";display:block;height:100%;background:#cdf0ff;box-shadow:0 0 9px #b6edff;transform-origin:left;animation:trace 1.45s ease-out both}
+@keyframes trace{from{transform:scaleX(0)}to{transform:scaleX(1)}}
