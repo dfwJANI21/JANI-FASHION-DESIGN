@@ -2,8 +2,12 @@
  const page=document.documentElement
  page.classList.add('opening')
  function reveal(){
-  page.classList.remove('opening')
-  document.getElementById('intro')?.remove()
+  if(!page.classList.contains('opening')||page.classList.contains('revealing'))return
+  page.classList.add('revealing')
+  setTimeout(()=>{
+   page.classList.remove('opening','revealing')
+   document.getElementById('intro')?.remove()
+  },550)
  }
  const minimum=new Promise(resolve=>setTimeout(resolve,1450))
  document.addEventListener('DOMContentLoaded',()=>{

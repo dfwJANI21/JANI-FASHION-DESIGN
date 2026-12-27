@@ -14,3 +14,7 @@
 .intro-track{height:1px;width:clamp(130px,14vw,220px);background:#aec6db38;transform:translateY(-10px)}
 .intro-track:before{content:"";display:block;height:100%;background:#cdf0ff;box-shadow:0 0 9px #b6edff;transform-origin:left;animation:trace 1.45s ease-out both}
 @keyframes trace{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.opening:not(.revealing) header :is(h1,.figure){animation-play-state:paused}
+.revealing #intro{animation:lift .52s ease-in both;pointer-events:none}
+@keyframes lift{to{opacity:0;transform:scale(1.16)}}
+.revealing .jewel{transition:transform .5s;transform:translateY(-12vh)}
