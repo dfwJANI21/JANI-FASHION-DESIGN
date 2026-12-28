@@ -18,3 +18,6 @@
 .revealing #intro{animation:lift .52s ease-in both;pointer-events:none}
 @keyframes lift{to{opacity:0;transform:scale(1.16)}}
 .revealing .jewel{transition:transform .5s;transform:translateY(-12vh)}
+
+.jewel{aspect-ratio:1}
+.intro-name{aspect-ratio:1200/208}
