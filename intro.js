@@ -17,6 +17,8 @@
   document.getElementById('intro')?.remove()
   window.dispatchEvent(new Event('jani:reveal'))
  }
+ window.addEventListener('hashchange',skip,{signal:events.signal})
+ window.addEventListener('pagehide',skip,{signal:events.signal})
  for(const event of ['pointerdown','keydown','wheel']){
   window.addEventListener(event,skip,{signal:events.signal,passive:true})
  }
