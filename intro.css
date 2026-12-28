@@ -21,3 +21,5 @@
 
 .jewel{aspect-ratio:1}
 .intro-name{aspect-ratio:1200/208}
+.opening:not(.crystal-ready) #intro :is(.jewel img,.glint,.intro-track:before){animation-play-state:paused}
+.opening:not(.crystal-ready) .intro-name{visibility:hidden}

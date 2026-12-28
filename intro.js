@@ -9,19 +9,29 @@
  }
  const events=new AbortController()
  function skip(){
+  clearTimeout(timeout)
   events.abort()
+  page.classList.remove('crystal-ready')
   page.classList.remove('opening','revealing')
   document.getElementById('intro')?.remove()
  }
  for(const event of ['pointerdown','keydown','wheel']){
   window.addEventListener(event,skip,{signal:events.signal,passive:true})
  }
- const minimum=new Promise(resolve=>setTimeout(resolve,1450))
- document.addEventListener('DOMContentLoaded',()=>{
+ const timeout=setTimeout(reveal,5000)
+ document.addEventListener('DOMContentLoaded',async()=>{
   const mark=document.querySelector('h1 svg')
   if(mark)document.querySelector('.intro-name')?.replaceChildren(mark.cloneNode(true))
-  const images=[...document.querySelectorAll('.jewel img,.figure')]
-  Promise.all([minimum,...images.map(img=>img.decode().catch(()=>{}))]).then(reveal)
+  const crystal=document.querySelector('.jewel img')
+  if(!crystal)return
+  const hero=document.querySelector('.figure').decode().catch(()=>{})
+  try{await crystal.decode()}catch{return skip()}
+  if(events.signal.aborted||page.classList.contains('revealing'))return
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   if(events.signal.aborted)return
+   page.classList.add('crystal-ready')
+   const minimum=new Promise(resolve=>setTimeout(resolve,1750))
+   Promise.all([minimum,hero]).then(reveal)
+  }))
  })
- setTimeout(reveal,3200)
 })()
