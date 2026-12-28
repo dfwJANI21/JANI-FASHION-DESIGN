@@ -5,6 +5,7 @@
  function reveal(){
   if(!page.classList.contains('opening')||page.classList.contains('revealing'))return
   page.classList.add('revealing')
+  window.dispatchEvent(new Event('jani:reveal'))
   setTimeout(skip,550)
  }
  const events=new AbortController()
@@ -14,6 +15,7 @@
   page.classList.remove('crystal-ready')
   page.classList.remove('opening','revealing')
   document.getElementById('intro')?.remove()
+  window.dispatchEvent(new Event('jani:reveal'))
  }
  for(const event of ['pointerdown','keydown','wheel']){
   window.addEventListener(event,skip,{signal:events.signal,passive:true})

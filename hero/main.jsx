@@ -24,5 +24,12 @@ function illuminate() {
     />
   )
 }
-illuminate()
-phone.addEventListener('change', illuminate)
+function startHero() {
+  illuminate()
+  phone.addEventListener('change', illuminate)
+}
+if (document.documentElement.matches('.opening:not(.revealing)')) {
+  window.addEventListener('jani:reveal', startHero, {once:true})
+} else {
+  startHero()
+}
