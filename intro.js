@@ -1,6 +1,7 @@
 (()=>{
  const page=document.documentElement
- if((location.hash && location.hash!=='#top') || matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ const reload=performance.getEntriesByType('navigation')[0]?.type==='reload'
+ if((!reload && location.hash && location.hash!=='#top') || matchMedia('(prefers-reduced-motion: reduce)').matches)return
  page.classList.add('opening')
  function reveal(){
   if(!page.classList.contains('opening')||page.classList.contains('revealing'))return
