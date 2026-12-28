@@ -1,10 +1,6 @@
 (()=>{
  const page=document.documentElement
- if(location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches)return
- try{
-  if(sessionStorage.getItem('jani-intro'))return
-  sessionStorage.setItem('jani-intro','1')
- }catch{}
+ if((location.hash && location.hash!=='#top') || matchMedia('(prefers-reduced-motion: reduce)').matches)return
  page.classList.add('opening')
  function reveal(){
   if(!page.classList.contains('opening')||page.classList.contains('revealing'))return
