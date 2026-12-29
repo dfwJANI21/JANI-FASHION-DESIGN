@@ -27,3 +27,7 @@
 .opening:not(.crystal-ready) #intro :is(.jewel img,.glint,.intro-track:before){animation-play-state:paused}
 .opening:not(.crystal-ready) .intro-name{visibility:hidden}
 @keyframes descend{from{transform:none}to{transform:translateY(calc(65dvh + 170px)) rotate(35deg) scale(.71)}}
+.revealing .jewel img{filter:drop-shadow(0 -12px 18px #aad7ff77)}
+.revealing .glint{animation:shine .62s ease-out both}
+.revealing .jewel:before{inset:auto 49.5% 45%;height:115%;border:0;background:linear-gradient(transparent,#c8eeff);filter:blur(2px);animation:trail .94s ease-in both}
+@keyframes trail{from{opacity:0;transform:scaleY(.05)}to{opacity:.9;transform:scaleY(1)}}
