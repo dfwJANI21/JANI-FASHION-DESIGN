@@ -7,7 +7,11 @@
   if(!page.classList.contains('opening')||page.classList.contains('revealing'))return
   page.classList.add('revealing')
   window.dispatchEvent(new Event('jani:reveal'))
-  setTimeout(skip,550)
+  const jewel=document.querySelector('.jewel')
+  jewel?.addEventListener('animationend',event=>{
+   if(event.animationName==='descend')skip()
+  },{signal:events.signal})
+  setTimeout(skip,1250)
  }
  const events=new AbortController()
  function skip(){
