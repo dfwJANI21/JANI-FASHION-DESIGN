@@ -6,6 +6,16 @@
  function reveal(){
   if(!page.classList.contains('opening')||page.classList.contains('revealing'))return
   page.classList.add('revealing')
+  const imprint=document.querySelector('.imprint')
+  if(imprint && 'IntersectionObserver' in window && imprint.getBoundingClientRect().top>innerHeight){
+   imprint.classList.add('awaiting')
+   const arrival=new IntersectionObserver(([entry])=>{
+    if(!entry.isIntersecting)return
+    arrival.disconnect()
+    imprint.classList.replace('awaiting','landing')
+   })
+   arrival.observe(imprint)
+  }
   window.dispatchEvent(new Event('jani:reveal'))
   const jewel=document.querySelector('.jewel')
   jewel?.addEventListener('animationend',event=>{
