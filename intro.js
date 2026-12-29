@@ -6,6 +6,7 @@
  function reveal(){
   if(!page.classList.contains('opening')||page.classList.contains('revealing'))return
   page.classList.add('revealing')
+  if(!document.querySelector('.jewel'))return skip()
   const imprint=document.querySelector('.imprint')
   if(imprint && 'IntersectionObserver' in window && imprint.getBoundingClientRect().top>innerHeight){
    imprint.classList.add('awaiting')
@@ -25,12 +26,14 @@
  }
  const events=new AbortController()
  function skip(){
+  if(events.signal.aborted)return
+  const revealed=page.classList.contains('revealing')
   clearTimeout(timeout)
   events.abort()
   page.classList.remove('crystal-ready')
   page.classList.remove('opening','revealing')
   document.getElementById('intro')?.remove()
-  window.dispatchEvent(new Event('jani:reveal'))
+  if(!revealed)window.dispatchEvent(new Event('jani:reveal'))
  }
  window.addEventListener('hashchange',skip,{signal:events.signal})
  window.addEventListener('pagehide',skip,{signal:events.signal})
