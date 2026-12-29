@@ -1,5 +1,5 @@
 #intro{display:none}
-.opening #intro{position:fixed;inset:0;z-index:50;background:radial-gradient(ellipse at 50% 44%,#305479 0%,#152942 24%,#08111e 58%,#050a12);color:white;display:grid;align-content:center;justify-items:center;gap:32px}
+.opening #intro{position:fixed;inset:0;z-index:50;overflow:hidden;isolation:isolate;color:white;display:grid;align-content:center;justify-items:center;gap:32px}
 .jewel{position:relative;width:clamp(160px,20vw,290px)}
 .intro-name{letter-spacing:.6em;font:24px Syne,Arial}
 .jewel img{position:relative;z-index:1;filter:drop-shadow(0 0 24px #aad7ff44);animation:refract 1.7s cubic-bezier(.2,.75,.3,1) both}
@@ -15,8 +15,11 @@
 .intro-track:before{content:"";display:block;height:100%;background:#cdf0ff;box-shadow:0 0 9px #b6edff;transform-origin:left;animation:trace 1.45s ease-out both}
 @keyframes trace{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .opening:not(.revealing) header :is(h1,.figure){animation-play-state:paused}
-.revealing #intro{animation:lift .52s ease-in both;pointer-events:none}
-@keyframes lift{to{opacity:0;transform:scale(1.16)}}
+.opening #intro:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 44%,#305479 0%,#152942 24%,#08111e 58%,#050a12)}
+.revealing #intro{pointer-events:none}
+.revealing #intro:before{animation:dissolve .55s ease-in both}
+.revealing :is(.intro-name,.intro-track),.revealing .jewel:before,.revealing .jewel:after{animation:dissolve .2s ease-out both}
+@keyframes dissolve{to{opacity:0}}
 .revealing .jewel{animation:rise .52s ease-in both}
 
 .jewel{aspect-ratio:1}
